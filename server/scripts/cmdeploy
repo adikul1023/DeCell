@@ -1,0 +1,6 @@
+#!/bin/sh
+#
+# Wrapper for cmdelpoy to run it in activated virtualenv.
+set -e
+. venv/bin/activate
+cmdeploy "$@"

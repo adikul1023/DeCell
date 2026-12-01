@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Export Image</string>
+    <string name="pink">Pink</string>
+    <string name="gray">Gray</string>
+    <string name="terms_n_privacy_policy">Terms &amp; Privacy Policy</string>
+
+    <!-- device messages for updates -->
+    <string name="device_welcome_message">Welcome to DeCell\n\nTo get in contact with friends:\n\n🤳🏻 Tap
+        \"QR code\" on the main screen of both devices. Choose \"Scan QR Code\" on one device, and
+        point it at the other\n\n🔗 If not in the same room, you can share your invite link from
+        \"Invite friends\" in the menu\n\n🌐 Server info: %1$s</string>
+
+    <string name="update_2_62ac">What\'s new in DeCell?\n\n✦ Multi-relay resilience and high-quality media\n✦ Improved integration with Android\n✦ Open invitation links from search\n\n🌐 More info: %1$s</string>
+</resources>

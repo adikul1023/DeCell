@@ -1,0 +1,28 @@
+# Critical secrets, keys, and credentials
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+google-services.json
+local.properties
+signing.properties
+.env
+.env.*
+
+# Build outputs & compiled binaries
+*.apk
+*.aab
+*.apks
+*.so
+target/
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/img/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <link rel="shortcut icon" href="/img/favicon.ico" />
+
+    <title id="pageTitle">ArcaneChat Channels</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1em;
+      }
+
+      .language-selector {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: none;
+        background: rgba(255, 255, 255, 0.95);
+        color: #333;
+        font-size: 0.95em;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.2s ease;
+      }
+
+      .language-selector:hover {
+        background: white;
+      }
+
+      .language-selector:focus {
+        outline: 2px solid white;
+        outline-offset: 2px;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .channels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+      }
+
+      .channel-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .channel-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .channel-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .channel-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #f0f0f0;
+        border: 1px solid #e0e0e0;
+      }
+
+      .channel-name {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.3;
+      }
+
+      .channel-content {
+        flex: 1;
+        margin-bottom: 20px;
+      }
+
+      .channel-description {
+        display: inline;
+        font-size: 0.95em;
+        color: #666;
+        line-height: 1.5;
+        margin-right: 6px;
+      }
+
+      .show-more-btn {
+        background: none;
+        border: none;
+        color: #667eea;
+        font-size: 0.9em;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 0;
+        transition: color 0.2s ease;
+      }
+
+      .show-more-btn:hover {
+        color: #764ba2;
+        text-decoration: underline;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .join-button {
+        display: inline-block;
+        flex: 1;
+        padding: 0.8rem 1rem;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .join-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .join-button:active {
+        transform: scale(0.98);
+      }
+
+      .share-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: rgb(229, 231, 235);
+        text-decoration: none;
+        color: rgb(55, 65, 81);
+        font-weight: 500;
+      }
+
+      .share-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+      }
+
+      .share-button:active {
+        transform: scale(0.98);
+      }
+
+      @media (max-width: 600px) {
+        .channels-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .header-top {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-top">
+          <select
+            id="languageSelector"
+            class="language-selector"
+            aria-label="Select language"
+          ></select>
+        </div>
+        <h1 id="headerTitle"></h1>
+        <p id="headerSubtitle"></p>
+      </div>
+
+      <div class="channels-grid" id="channelsContainer"></div>
+    </div>
+
+    <script>
+      // --- TRANSLATIONS ---
+      const translations = {
+        en: {
+          pageTitle: "ArcaneChat Channels",
+          headerTitle: "Channel Directory",
+          headerSubtitle: "Discover ArcaneChat channels",
+          joinChannel: "Join Channel",
+          share: "Share",
+          showMore: "Show more",
+          showLess: "Show Less",
+          selectLanguage: "Select language",
+        },
+        es: {
+          pageTitle: "Canales de ArcaneChat",
+          headerTitle: "Directorio de Canales",
+          headerSubtitle: "Descubre los canales de ArcaneChat",
+          joinChannel: "Unirse al canal",
+          share: "Compartir",
+          showMore: "Ver más",
+          showLess: "Ver menos",
+          selectLanguage: "Seleccionar idioma",
+        },
+        fr: {
+          pageTitle: "Canaux ArcaneChat",
+          headerTitle: "Répertoire des canaux",
+          headerSubtitle: "Découvrez les canaux ArcaneChat",
+          joinChannel: "Rejoindre",
+          share: "Partager",
+          showMore: "Afficher plus",
+          showLess: "Afficher moins",
+          selectLanguage: "Sélectionner la langue",
+        },
+        de: {
+          pageTitle: "ArcaneChat Kanäle",
+          headerTitle: "Kanalverzeichnis",
+          headerSubtitle: "Entdecke ArcaneChat Kanäle",
+          joinChannel: "Kanal beitreten",
+          share: "Teilen",
+          showMore: "Mehr anzeigen",
+          showLess: "Weniger anzeigen",
+          selectLanguage: "Sprache auswählen",
+        },
+        it: {
+          pageTitle: "Canali ArcaneChat",
+          headerTitle: "Elenco dei canali",
+          headerSubtitle: "Scopri i canali ArcaneChat",
+          joinChannel: "Unisciti al canale",
+          share: "Condividi",
+          showMore: "Mostra di più",
+          showLess: "Mostra meno",
+          selectLanguage: "Seleziona lingua",
+        },
+        ru: {
+          pageTitle: "Каналы ArcaneChat",
+          headerTitle: "Каталог каналов",
+          headerSubtitle: "Откройте каналы ArcaneChat",
+          joinChannel: "Присоединиться",
+          share: "Поделиться",
+          showMore: "Показать больше",
+          showLess: "Показать меньше",
+          selectLanguage: "Выберите язык",
+        },
+      };
+
+      function t(key) {
+        return (translations[currentLang] || translations[FALLBACK_LANG])[key];
+      }
+
+      function updateStaticTranslations() {
+        document.getElementById("pageTitle").textContent = t("pageTitle");
+        document.getElementById("headerTitle").textContent = t("headerTitle");
+        document.getElementById("headerSubtitle").textContent =
+          t("headerSubtitle");
+        document
+          .getElementById("languageSelector")
+          .setAttribute("aria-label", t("selectLanguage"));
+      }
+
+      // --- LOCALSTORAGE HELPERS ---
+
+      const STORAGE_KEY = "arcanachat-lang";
+
+      function getStoredLang() {
+        try {
+          return localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveLang(lang) {
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+      }
+
+      // --- CORE LOGIC ---
+
+      const assets = "/assets/channels";
+      const FALLBACK_LANG = "en";
+
+      let channelsData = null;
+      let availableLanguages = [];
+      let currentLang = FALLBACK_LANG;
+
+      function h(tag, attributes, ...children) {
+        const element = document.createElement(tag);
+        if (attributes) {
+          Object.entries(attributes).forEach((entry) => {
+            element.setAttribute(entry[0], entry[1]);
+          });
+        }
+        element.append(...children);
+        return element;
+      }
+
+      function toOpenpgp4fpr(url) {
+        return url
+          .replace(/https:\/\/i\.delta\.chat\/#/, "openpgp4fpr:")
+          .replace(/&/, "#");
+      }
+
+      function getLanguageDisplayName(code) {
+        try {
+          const displayNames = new Intl.DisplayNames([code], {
+            type: "language",
+            languageDisplay: "standard",
+          });
+          const name = displayNames.of(code);
+          if (name) {
+            return name.charAt(0).toUpperCase() + name.slice(1);
+          }
+        } catch (e) {
+          // fallthrough
+        }
+        return code.toUpperCase();
+      }
+
+      function detectBrowserLanguage(langs) {
+        const browserLangs =
+          navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || navigator.userLanguage || FALLBACK_LANG];
+
+        for (const lang of browserLangs) {
+          if (!lang) continue;
+          if (langs.includes(lang)) return lang;
+          const base = lang.split("-")[0];
+          if (langs.includes(base)) return base;
+        }
+        return FALLBACK_LANG;
+      }
+
+      async function loadChannels() {
+        const data = await (
+          await fetch(`${assets}/channels-others.json`)
+        ).json();
+        const rssData = await (await fetch(`${assets}/channels.json`)).json();
+        for (const [key, value] of Object.entries(rssData)) {
+          if (data.hasOwnProperty(key)) {
+            data[key] = data[key].concat(value);
+          } else {
+            data[key] = value;
+          }
+        }
+        return data;
+      }
+
+      function populateLanguageSelector() {
+        const selector = document.getElementById("languageSelector");
+        selector.innerHTML = "";
+
+        const sorted = [...availableLanguages].sort((a, b) =>
+          getLanguageDisplayName(a).localeCompare(getLanguageDisplayName(b)),
+        );
+
+        for (const lang of sorted) {
+          const option = h(
+            "option",
+            { value: lang },
+            getLanguageDisplayName(lang),
+          );
+          if (lang === currentLang) option.selected = true;
+          selector.appendChild(option);
+        }
+
+        selector.addEventListener("change", (e) => {
+          currentLang = e.target.value;
+          saveLang(currentLang);
+          document.documentElement.lang = currentLang;
+          updateStaticTranslations();
+          renderChannelList();
+        });
+      }
+
+      function renderChannelList() {
+        const container = document.getElementById("channelsContainer");
+        container.innerHTML = "";
+
+        const MAX_LENGTH = 160;
+
+        channelsData[currentLang].forEach((channel) => {
+          const description = channel.settings.description || "";
+          const isLong = description.length > MAX_LENGTH;
+
+          const descEl = h("p", { class: "channel-description" });
+          const channelContent = [descEl];
+
+          if (isLong) {
+            descEl.textContent =
+              description.substring(0, MAX_LENGTH).trimEnd() + "...";
+
+            const showMoreBtn = h(
+              "button",
+              { class: "show-more-btn" },
+              t("showMore"),
+            );
+            channelContent.push(showMoreBtn);
+
+            let expanded = false;
+            showMoreBtn.addEventListener("click", () => {
+              expanded = !expanded;
+              if (expanded) {
+                descEl.textContent = description;
+                showMoreBtn.textContent = t("showLess");
+              } else {
+                descEl.textContent =
+                  description.substring(0, MAX_LENGTH).trimEnd() + "... ";
+                showMoreBtn.textContent = t("showMore");
+              }
+            });
+          } else {
+            descEl.textContent = description;
+          }
+
+          container.appendChild(
+            h(
+              "div",
+              { class: "channel-card" },
+              h(
+                "div",
+                { class: "channel-header" },
+                h("img", {
+                  src: `${assets}/images/${channel.image}`,
+                  class: "channel-avatar",
+                }),
+                h("h2", { class: "channel-name" }, channel.settings.name),
+              ),
+              h("div", { class: "channel-content" }, ...channelContent),
+              h(
+                "div",
+                { class: "button-group" },
+                h(
+                  "a",
+                  { href: toOpenpgp4fpr(channel.invite), class: "join-button" },
+                  t("joinChannel"),
+                ),
+                h(
+                  "a",
+                  {
+                    href: channel.invite,
+                    class: "share-button",
+                    target: "_blank",
+                  },
+                  t("share"),
+                ),
+              ),
+            ),
+          );
+        });
+      }
+
+      async function init() {
+        channelsData = await loadChannels();
+        availableLanguages = Object.keys(channelsData).filter(
+          (k) => channelsData[k].length > 0,
+        );
+
+        const storedLang = getStoredLang();
+        if (storedLang && availableLanguages.includes(storedLang)) {
+          currentLang = storedLang;
+        } else {
+          currentLang = detectBrowserLanguage(availableLanguages);
+        }
+
+        document.documentElement.lang = currentLang;
+
+        populateLanguageSelector();
+        updateStaticTranslations();
+        renderChannelList();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
