@@ -341,7 +341,6 @@ public class ConversationListFragment extends BaseConversationListFragment
             list.setVisibility(View.INVISIBLE);
             emptyState.setVisibility(View.VISIBLE);
             emptySearch.setVisibility(View.INVISIBLE);
-            fab.startPulse(3 * 1000);
           } else {
             list.setVisibility(View.VISIBLE);
             emptyState.setVisibility(View.GONE);

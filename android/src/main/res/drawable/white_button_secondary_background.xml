@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Plain text button on the welcome screen: no outline, no fill. -->
 <shape
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <stroke
-        android:width="2px"
-        android:color="@color/white" />
-    <corners android:radius="8dp" />
+    <solid android:color="@android:color/transparent" />
 </shape>

@@ -6,6 +6,7 @@ import android.view.animation.Animation;
 import android.view.animation.LinearInterpolator;
 import android.view.animation.RotateAnimation;
 import android.widget.ImageView;
+import androidx.core.content.ContextCompat;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.util.AccessibilityUtil;
 
@@ -16,6 +17,11 @@ public class DeliveryStatusView {
   private static RotateAnimation prepareAnimation;
   private static RotateAnimation sendingAnimation;
   private boolean animated;
+
+  // Tint requested by the caller (e.g. footer text colour); null means no colour filter.
+  private Integer tintColor;
+  // Read receipts always show in the read-tick colour (blue), whatever the tint.
+  private boolean read;
 
   public DeliveryStatusView(ImageView deliveryIndicator) {
     this.deliveryIndicator = deliveryIndicator;
@@ -68,6 +74,8 @@ public class DeliveryStatusView {
 
   public void setDownloading() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = false;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_sending);
     deliveryIndicator.setContentDescription(context.getString(R.string.one_moment));
     animatePrepare();
@@ -75,6 +83,8 @@ public class DeliveryStatusView {
 
   public void setPreparing() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = false;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_sending);
     deliveryIndicator.setContentDescription(
         context.getString(R.string.a11y_delivery_status_sending));
@@ -83,6 +93,8 @@ public class DeliveryStatusView {
 
   public void setPending() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = false;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_sending);
     deliveryIndicator.setContentDescription(
         context.getString(R.string.a11y_delivery_status_sending));
@@ -91,6 +103,8 @@ public class DeliveryStatusView {
 
   public void setSent() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = false;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_sent);
     deliveryIndicator.setContentDescription(
         context.getString(R.string.a11y_delivery_status_delivered));
@@ -99,6 +113,8 @@ public class DeliveryStatusView {
 
   public void setRead() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = true;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_read);
     deliveryIndicator.setContentDescription(context.getString(R.string.a11y_delivery_status_read));
     clearAnimation();
@@ -106,6 +122,8 @@ public class DeliveryStatusView {
 
   public void setFailed() {
     deliveryIndicator.setVisibility(View.VISIBLE);
+    read = false;
+    applyTint();
     deliveryIndicator.setImageResource(R.drawable.ic_delivery_status_failed);
     deliveryIndicator.setContentDescription(
         context.getString(R.string.a11y_delivery_status_invalid));
@@ -113,15 +131,23 @@ public class DeliveryStatusView {
   }
 
   public void setTint(Integer color) {
-    if (color != null) {
-      deliveryIndicator.setColorFilter(color);
-    } else {
-      resetTint();
-    }
+    tintColor = color;
+    applyTint();
   }
 
   public void resetTint() {
-    deliveryIndicator.setColorFilter(null);
+    tintColor = null;
+    applyTint();
+  }
+
+  private void applyTint() {
+    if (read) {
+      deliveryIndicator.setColorFilter(ContextCompat.getColor(context, R.color.read_tick));
+    } else if (tintColor != null) {
+      deliveryIndicator.setColorFilter(tintColor);
+    } else {
+      deliveryIndicator.setColorFilter(null);
+    }
   }
 
   public String getDescription() {

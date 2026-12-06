@@ -18,7 +18,7 @@
         android:gravity="center"
         style="@style/Delta.Text.UpdateHeader"
         android:textColor="?conversation_item_update_text_color"
-        android:background="@drawable/conversation_item_update_background"
+        android:background="@drawable/chat_chip_background"
         android:paddingLeft="10dp"
         android:paddingTop="3dp"
         android:paddingRight="10dp"

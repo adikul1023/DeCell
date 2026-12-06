@@ -24,7 +24,6 @@ find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|DeCell-Version|Delta-C
 find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|DeCell-Installation|Delta-Chat-Installation|g'
 
 find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|DeCell|Delta Chat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|💜|❤️|g'
 
 # don't revert the app name
 sed -i 's|>Delta Chat<|>DeCell<|g' ./src/main/res/values/strings.xml

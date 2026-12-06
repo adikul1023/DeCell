@@ -426,7 +426,7 @@
     <!-- Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly. -->
     <string name="add_to_home_screen">Add to Home Screen</string>
     <string name="donate">Donate</string>
-    <string name="donate_device_msg">💜 Seems you\'re enjoying DeCell!\n\nPlease consider donating to help ensure that DeCell stays free for everyone.\n\nWhile DeCell is free to use and open source, development costs money. Help us to keep DeCell independent and make it even more awesome in the future.\n\nhttps://chat.reviewbook.biz/info.html</string>
+    <string name="donate_device_msg">Seems you\'re enjoying DeCell!\n\nPlease consider donating to help ensure that DeCell stays free for everyone.\n\nWhile DeCell is free to use and open source, development costs money. Help us to keep DeCell independent and make it even more awesome in the future.\n\nhttps://chat.reviewbook.biz/info.html</string>
 
     <string name="mute_for_one_hour">Mute for 1 hour</string>
     <string name="mute_for_eight_hours">Mute for 8 hours</string>
@@ -1260,7 +1260,7 @@
     <string name="update_2_6_android_additions">🐇 Speed-up and auto-play voice messages\n\nFinally: We got a basic sticker picker!</string>
     <string name="update_2_6_desktop_additions">🐇 Speed-up and auto-play voice messages\n\n⏯️ New audio player\n\n✅ Select multiple messages for forwarding and deleting\n\nFinally: We got a basic sticker picker!</string>
     <string name="update_2_6_ios_additions">🎤 Play voice messages in background</string>
-    <string name="update_2_6_end">If you can, please donate to help us remain independent and continue to bring improvements 💜 https://chat.reviewbook.biz/info.html</string>
+    <string name="update_2_6_end">If you can, please donate to help us remain independent and continue to bring improvements: https://chat.reviewbook.biz/info.html</string>
 
     <!-- The placeholder will be replaced by a version name, e.g. "v2.50.0" -->
     <string name="update_available_msg">🎉 New version %1$s available. Tap this message to update and enjoy the new features</string>

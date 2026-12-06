@@ -15,12 +15,9 @@ public class DynamicTheme {
   public static final String DARK = "dark";
   public static final String LIGHT = "light";
   public static final String SYSTEM = "system";
-  public static final String PURPLE = "purple";
-  public static final String GREEN = "green";
-  public static final String BLUE = "blue";
-  public static final String RED = "red";
-  public static final String PINK = "pink";
-  public static final String GRAY = "gray";
+
+  // Older versions offered colour themes ("purple", "green", ...). Such saved values are no longer
+  // offered; isDarkTheme() treats them like SYSTEM, so they get the single classic look.
 
   private int currentTheme;
 
@@ -65,31 +62,14 @@ public class DynamicTheme {
   }
 
   private @StyleRes int getSelectedTheme(Activity activity) {
-    String theme = Prefs.getTheme(activity);
-    if (isDarkTheme(activity)) {
-      return getDarkThemeStyle(theme);
-    } else {
-      return getLightThemeStyle(theme);
-    }
+    return isDarkTheme(activity) ? getDarkThemeStyle() : getLightThemeStyle();
   }
 
-  protected @StyleRes int getLightThemeStyle(@NonNull String theme) {
-    if (theme.equals(PURPLE)) return R.style.TextSecure_PurpleTheme;
-    if (theme.equals(GREEN)) return R.style.TextSecure_GreenTheme;
-    if (theme.equals(BLUE)) return R.style.TextSecure_BlueTheme;
-    if (theme.equals(RED)) return R.style.TextSecure_RedTheme;
-    if (theme.equals(PINK)) return R.style.TextSecure_PinkTheme;
-    if (theme.equals(GRAY)) return R.style.TextSecure_GrayTheme;
+  protected @StyleRes int getLightThemeStyle() {
     return R.style.TextSecure_LightTheme;
   }
 
-  protected @StyleRes int getDarkThemeStyle(@NonNull String theme) {
-    if (theme.equals(PURPLE)) return R.style.TextSecure_PurpleDarkTheme;
-    if (theme.equals(GREEN)) return R.style.TextSecure_GreenDarkTheme;
-    if (theme.equals(BLUE)) return R.style.TextSecure_BlueDarkTheme;
-    if (theme.equals(RED)) return R.style.TextSecure_RedDarkTheme;
-    if (theme.equals(PINK)) return R.style.TextSecure_PinkDarkTheme;
-    if (theme.equals(GRAY)) return R.style.TextSecure_GrayDarkTheme;
+  protected @StyleRes int getDarkThemeStyle() {
     return R.style.TextSecure_DarkTheme;
   }
 

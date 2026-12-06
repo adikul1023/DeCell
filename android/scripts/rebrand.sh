@@ -12,4 +12,3 @@ find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|delta.chat/donate|chat
 find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|Delta Chat|DeCell|g'
 find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|Delta-Chat|DeCell|g'
 find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|دلتا چت|DeCell|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|❤️|💜|g'

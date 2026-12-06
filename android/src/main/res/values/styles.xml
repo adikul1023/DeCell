@@ -40,7 +40,7 @@
     <style
         name="TextSecure.DarkActionBar"
         parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/gray95</item>
+        <item name="background">@color/classic_dark_bar</item>
         <item name="elevation">4dp</item>
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
         <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
@@ -63,8 +63,8 @@
     <style
         name="TextSecure.DarkActionBar.TabBar"
         parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="background">@color/gray95</item>
-        <item name="android:background">@color/gray95</item>
+        <item name="background">@color/classic_dark_bar</item>
+        <item name="android:background">@color/classic_dark_bar</item>
         <item name="elevation">4dp</item>
     </style>
 
@@ -125,9 +125,9 @@
     </style>
 
     <style name="ButtonSecondary">
-        <item name="drawableTint">?attr/fab_color</item>
+        <item name="drawableTint">?attr/colorAccent</item>
         <item name="android:drawablePadding">5dp</item>
-        <item name="android:textColor">?attr/fab_color</item>
+        <item name="android:textColor">?attr/colorAccent</item>
         <item name="android:paddingLeft">8dp</item>
         <item name="android:paddingRight">8dp</item>
         <item name="android:background">@drawable/button_secondary_background</item>
@@ -158,7 +158,7 @@
     <style name="NoMessagesTextView">
         <item name="android:textColor">?attr/conversation_item_update_text_color</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:background">@drawable/conversation_item_update_background</item>
+        <item name="android:background">@drawable/chat_chip_background</item>
         <item name="android:layout_marginLeft">12dp</item>
         <item name="android:layout_marginRight">12dp</item>
         <item name="android:padding">12dp</item>
@@ -167,7 +167,7 @@
     <style
         name="SwitchTheme"
         parent="Theme.AppCompat.Light">
-        <item name="colorControlActivated">#ff2090ea</item>
+        <item name="colorControlActivated">@color/classic_accent</item>
     </style>
 
     <style
@@ -183,149 +183,4 @@
         <item name="paddingBottomSystemWindowInsets">false</item>
     </style>
 
-
-
-    <!-- =========================================================== -->
-
-
-    <!-- PURPLE -->
-    <style
-        name="TextSecure.PurpleActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/purple_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.PurpleActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/purple_primary</item>
-        <item name="background">@color/purple_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
-
-
-    <!-- RED -->
-    <style
-        name="TextSecure.RedActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/red_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.RedActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/red_primary</item>
-        <item name="background">@color/red_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
-
-
-    <!-- GREEN -->
-    <style
-        name="TextSecure.GreenActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/green_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.GreenActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/green_primary</item>
-        <item name="background">@color/green_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
-
-    <!-- BLUE -->
-    <style
-        name="TextSecure.BlueActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/blue_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.BlueActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/blue_primary</item>
-        <item name="background">@color/blue_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
-
-    <!-- PINK -->
-    <style
-        name="TextSecure.PinkActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/pink_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.PinkActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/pink_primary</item>
-        <item name="background">@color/pink_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
-
-
-    <!-- GRAY -->
-    <style
-        name="TextSecure.GrayActionBar"
-        parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/gray_primary</item>
-        <item name="elevation">4dp</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
-        <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-    </style>
-
-    <style
-        name="TextSecure.GrayActionBar.TabBar"
-        parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/gray_primary</item>
-        <item name="background">@color/gray_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
-    </style>
 </resources>
