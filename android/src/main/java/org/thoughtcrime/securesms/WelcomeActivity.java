@@ -1,8 +1,6 @@
 package org.thoughtcrime.securesms;
 
 import android.Manifest;
-import android.animation.AnimatorInflater;
-import android.animation.AnimatorSet;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.DialogInterface;
@@ -74,11 +72,6 @@ public class WelcomeActivity extends BaseActionBarActivity
     findViewById(R.id.add_as_second_device_button)
         .setOnClickListener((v) -> showSignInDialogWithPermission());
     findViewById(R.id.backup_button).setOnClickListener((v) -> startImportBackup());
-
-    AnimatorSet floating =
-        (AnimatorSet) AnimatorInflater.loadAnimator(this, R.animator.floating_logo);
-    floating.setTarget(findViewById(R.id.welcome_icon));
-    floating.start();
 
     registerForEvents();
     initializeActionBar();

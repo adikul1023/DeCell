@@ -91,7 +91,7 @@ pub enum StockMessage {
     SavedMessages = 69,
 
     #[strum(props(
-        fallback = "Messages in this chat are generated locally by your ArcaneChat app. \
+        fallback = "Messages in this chat are generated locally by your DeCell app. \
                     Its makers use it to inform about app updates and problems during usage."
     ))]
     DeviceMessagesHint = 70,
@@ -150,7 +150,7 @@ pub enum StockMessage {
 
     #[strum(props(
         fallback = "This message is used to synchronize data between your devices.\n\n\
-                    👉 If you see this message in ArcaneChat, please update your ArcaneChat apps on all devices."
+                    👉 If you see this message in DeCell, please update your DeCell apps on all devices."
     ))]
     SyncMsgBody = 102,
 

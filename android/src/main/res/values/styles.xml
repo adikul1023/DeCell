@@ -40,7 +40,7 @@
     <style
         name="TextSecure.DarkActionBar"
         parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/classic_dark_bar</item>
+        <item name="background">@color/base_dark_bar</item>
         <item name="elevation">4dp</item>
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
         <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
@@ -63,8 +63,8 @@
     <style
         name="TextSecure.DarkActionBar.TabBar"
         parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="background">@color/classic_dark_bar</item>
-        <item name="android:background">@color/classic_dark_bar</item>
+        <item name="background">@color/base_dark_bar</item>
+        <item name="android:background">@color/base_dark_bar</item>
         <item name="elevation">4dp</item>
     </style>
 
@@ -167,7 +167,7 @@
     <style
         name="SwitchTheme"
         parent="Theme.AppCompat.Light">
-        <item name="colorControlActivated">@color/classic_accent</item>
+        <item name="colorControlActivated">@color/base_accent</item>
     </style>
 
     <style

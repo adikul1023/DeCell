@@ -1,43 +1,40 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <!-- CLASSIC: the single app palette (light) -->
-    <color name="classic_bar">#ff075e54</color>
-    <color name="classic_bar_dark">#ff054d44</color>
-    <color name="classic_accent">#ff128c7e</color>
-    <color name="classic_accent_alpha33">#33128c7e</color>
-    <color name="classic_green">#ff25d366</color>
-    <color name="bubble_out_light">#ffdcf8c6</color>
-    <color name="bubble_meta_light">#ff8a8a8a</color>
+    <!-- BASE: the single app palette. Plain greys and one blue accent (light) -->
+    <color name="base_bar">#ff424242</color>
+    <color name="base_bar_dark">#ff212121</color>
+    <color name="base_accent">#ff1976d2</color>
+    <color name="base_accent_alpha33">#331976d2</color>
+    <color name="base_bubble_in">#fff1f1f1</color>
+    <color name="base_bubble_out">#ffdddddd</color>
+    <color name="base_meta">#ff616161</color>
 
-    <!-- CLASSIC: dark mode -->
-    <color name="classic_dark_bar">#ff1f2c34</color>
-    <color name="classic_dark_bg">#ff121b22</color>
-    <color name="classic_dark_accent">#ff00a884</color>
-    <color name="bubble_out_dark">#ff005c4b</color>
-    <color name="bubble_in_dark">#ff1f2c34</color>
-    <color name="bubble_meta_dark">#ff8696a0</color>
-    <color name="bubble_out_meta_dark">#ff9fc3bc</color>
+    <!-- BASE: dark mode -->
+    <color name="base_dark_bar">#ff212121</color>
+    <color name="base_dark_bg">#ff121212</color>
+    <color name="base_dark_accent">#ff64b5f6</color>
+    <color name="base_dark_bubble_in">#ff262626</color>
+    <color name="base_dark_bubble_out">#ff383838</color>
+    <color name="base_dark_meta">#ffaaaaaa</color>
 
     <!-- Day/night aware: overridden in values-night/colors.xml.
          Used by drawables, which cannot use theme attrs (see deltachat-android#480). -->
-    <color name="chat_wallpaper">#ffece5dd</color>
-    <color name="chat_chip_bg">#ffd4eaf4</color>
-    <color name="chat_chip_text">#ff4a4a4a</color>
-    <color name="read_tick">#ff34b7f1</color>
-    <color name="unread_highlight">@color/classic_green</color>
+    <color name="chat_wallpaper">#ffffffff</color>
+    <color name="chat_chip_bg">#ffe8e8e8</color>
+    <color name="chat_chip_text">#ff424242</color>
 
-    <!-- DEFAULT: names used across the app, pointing at the classic palette -->
-    <color name="def_primary">@color/classic_bar</color>
-    <color name="def_primary_lite">@color/classic_green</color>
-    <color name="def_primary_alpha33">@color/classic_accent_alpha33</color>
-    <color name="def_accent">@color/classic_accent</color>
-    <color name="def_outgoing_bubble">@color/bubble_out_light</color>
-    <color name="def_outgoing_label">@color/bubble_meta_light</color>
-    <color name="def_unreadcount">@color/classic_green</color>
+    <!-- DEFAULT: names used across the app, pointing at the base palette -->
+    <color name="def_primary">@color/base_bar</color>
+    <color name="def_primary_lite">@color/base_accent</color>
+    <color name="def_primary_alpha33">@color/base_accent_alpha33</color>
+    <color name="def_accent">@color/base_accent</color>
+    <color name="def_outgoing_bubble">@color/base_bubble_out</color>
+    <color name="def_outgoing_label">@color/base_meta</color>
+    <color name="def_unreadcount">@color/base_accent</color>
     <!-- ========== -->
 
 
-    <color name="primary_alpha_focus">#88128c7e</color>
+    <color name="primary_alpha_focus">#881976d2</color>
 
 
     <color name="unread_count">#ff3792fc</color>
