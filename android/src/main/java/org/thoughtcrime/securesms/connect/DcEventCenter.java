@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Log;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcEvent;
 import java.util.ArrayList;
@@ -190,6 +191,16 @@ public class DcEventCenter {
   public long handleEvent(@NonNull DcEvent event) {
     int accountId = event.getAccountId();
     int id = event.getId();
+
+    // DeCell shows no "Device messages" chat: when a message is added to it, delete the chat
+    // right away, without a notification. Deleting emits its own events, so chat lists refresh.
+    if ((id == DcContext.DC_EVENT_MSGS_CHANGED || id == DcContext.DC_EVENT_INCOMING_MSG)
+        && event.getData1Int() > DcChat.DC_CHAT_ID_LAST_SPECIAL
+        && event.getData2Int() != 0
+        && DcHelper.deleteDeviceChat(
+            DcHelper.getAccounts(context).getAccount(accountId), event.getData1Int())) {
+      return 0;
+    }
 
     sendToMultiAccountObservers(event);
 

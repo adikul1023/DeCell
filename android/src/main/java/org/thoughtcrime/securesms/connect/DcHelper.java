@@ -21,6 +21,7 @@ import chat.delta.rpc.Rpc;
 import chat.delta.rpc.RpcException;
 import com.b44t.messenger.DcAccounts;
 import com.b44t.messenger.DcChat;
+import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcLot;
 import com.b44t.messenger.DcMsg;
@@ -500,6 +501,24 @@ public class DcHelper {
         chat.isMuted(),
         chat.isContactRequest(),
         summary);
+  }
+
+  /**
+   * DeCell does not show the "Device messages" chat, only "Saved messages". Deletes the device
+   * chat if it exists. Core remembers which labelled device messages (like the welcome message)
+   * were already added, so they do not come back.
+   *
+   * @param onlyChatId if not 0, the device chat is only deleted if it has this id.
+   * @return true if the device chat was deleted.
+   */
+  public static boolean deleteDeviceChat(@NonNull DcContext dcContext, int onlyChatId) {
+    int deviceChatId = dcContext.getChatIdByContactId(DcContact.DC_CONTACT_ID_DEVICE);
+    if (deviceChatId <= DcChat.DC_CHAT_ID_LAST_SPECIAL
+        || (onlyChatId != 0 && onlyChatId != deviceChatId)) {
+      return false;
+    }
+    dcContext.deleteChat(deviceChatId);
+    return true;
   }
 
   public static boolean isNetworkConnected(Context context) {
