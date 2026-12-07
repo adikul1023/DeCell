@@ -148,11 +148,6 @@ public class ConversationListItem extends RelativeLayout
       dateView.setText("");
     }
 
-    setDateHighlighted(
-        thread.getUnreadCount() > 0
-            && !thread.isContactRequest()
-            && !thread.isMuted()
-            && chatId != DcChat.DC_CHAT_ID_ARCHIVED_LINK);
     setContentState(
         thread.getVisibility() == DcChat.DC_CHAT_VISIBILITY_PINNED, thread.isSendingLocations());
 
@@ -186,7 +181,6 @@ public class ConversationListItem extends RelativeLayout
     setMutedState(false);
     subjectView.setVisibility(GONE);
     dateView.setText("");
-    setDateHighlighted(false);
     setContentState(false, false);
     archivedBadgeView.setVisibility(GONE);
     requestBadgeView.setVisibility(GONE);
@@ -219,7 +213,6 @@ public class ConversationListItem extends RelativeLayout
     } else {
       dateView.setText("");
     }
-    setDateHighlighted(false);
     setContentState(false, false);
     archivedBadgeView.setVisibility(GONE);
     requestBadgeView.setVisibility(GONE);
@@ -242,7 +235,6 @@ public class ConversationListItem extends RelativeLayout
         ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_subject_color));
 
     dateView.setText("");
-    setDateHighlighted(false);
     setContentState(false, false);
     archivedBadgeView.setVisibility(GONE);
     requestBadgeView.setVisibility(GONE);
@@ -376,14 +368,6 @@ public class ConversationListItem extends RelativeLayout
     fromView.setContentDescription(muted ? withStatus(fromView.getText(), R.string.muted) : null);
   }
 
-  /** Old-school chat list: the time of a chat with unread messages is shown in green. */
-  private void setDateHighlighted(boolean highlighted) {
-    dateView.setTextColor(
-        highlighted
-            ? ContextCompat.getColor(getContext(), R.color.unread_highlight)
-            : ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_date_color));
-  }
-
   private void setContentState(boolean pinned, boolean sendingLocations) {
     Drawable leftDrawable = null;
     Drawable rightDrawable = null;
@@ -399,9 +383,7 @@ public class ConversationListItem extends RelativeLayout
       if (rightDrawable != null) {
         rightDrawable.setBounds(0, 0, iconSize, iconSize);
         rightDrawable = DrawableCompat.wrap(rightDrawable.mutate());
-        DrawableCompat.setTint(
-            rightDrawable,
-            ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_date_color));
+        DrawableCompat.setTint(rightDrawable, dateView.getCurrentTextColor());
       }
     }
     dateView.setCompoundDrawables(leftDrawable, null, rightDrawable, null);

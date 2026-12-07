@@ -12,10 +12,8 @@
 
     <color name="delete_account_item_bg">#222222</color>
 
-    <!-- classic palette, dark mode values -->
-    <color name="chat_wallpaper">#ff0b141a</color>
-    <color name="chat_chip_bg">#ff1f2c34</color>
-    <color name="chat_chip_text">#ff8696a0</color>
-    <color name="read_tick">#ff53bdeb</color>
-    <color name="unread_highlight">@color/classic_dark_accent</color>
+    <!-- base palette, dark mode values -->
+    <color name="chat_wallpaper">#ff121212</color>
+    <color name="chat_chip_bg">#ff2a2a2a</color>
+    <color name="chat_chip_text">#ffbdbdbd</color>
 </resources>
