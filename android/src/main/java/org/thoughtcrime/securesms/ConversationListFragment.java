@@ -331,8 +331,12 @@ public class ConversationListFragment extends BaseConversationListFragment
       Log.w(TAG, "Ignoring call to loadChatlist()");
       return;
     }
+    DcContext dcContext = DcHelper.getContext(context);
+    // no "Device messages" chat in DeCell; this also removes one created by an older version
+    DcHelper.deleteDeviceChat(dcContext, 0);
+
     long startMs = System.currentTimeMillis();
-    DcChatlist chatlist = DcHelper.getContext(context).getChatlist(listflags, null, 0);
+    DcChatlist chatlist = dcContext.getChatlist(listflags, null, 0);
     Log.i(TAG, "⏰ getChatlist(): " + (System.currentTimeMillis() - startMs) + "ms");
 
     Util.runOnMain(
