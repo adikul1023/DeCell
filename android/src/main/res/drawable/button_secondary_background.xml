@@ -5,6 +5,6 @@
     android:shape="rectangle">
     <stroke
         android:width="2px"
-        android:color="?attr/fab_color" />
-    <corners android:radius="8dp" />
+        android:color="?attr/colorAccent" />
+    <corners android:radius="2dp" />
 </shape>
